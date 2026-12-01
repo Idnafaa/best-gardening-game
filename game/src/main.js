@@ -194,8 +194,16 @@ function deny(message) {
 function dawnForToday() {
   const season = SEASONS[state.seasonIndex];
   const weather = state.weatherWeek[state.dayInSeason];
+  const ripeBefore = new Set(state.beds.map((b, i) => (isMature(b) ? i : -1)).filter((i) => i >= 0));
   const events = dawnStep(state.beds, weather, season.id, rng);
   note(`— ${season.name} day ${state.dayInSeason + 1}: ${weather.name}. ${weather.blurb}`);
+  // Celebrate anything that ripened overnight so the player never
+  // misses a glowing bed first thing in the morning.
+  state.beds.forEach((bed, i) => {
+    if (isMature(bed) && !ripeBefore.has(i)) {
+      note(`A ${CROPS[bed.cropId].name} ripened overnight — pick it while it glows!`);
+    }
+  });
   for (const ev of events) {
     const name = CROPS[ev.cropId].name;
     if (ev.kind === 'wilted') note(`A ${name} wilted from thirst.`);

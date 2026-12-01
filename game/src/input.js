@@ -58,5 +58,6 @@ export function attachInput(canvas, renderer, state, actions, ui) {
     }
     if (event.key === 'b' || event.key === 'B') actions.buySeed(state.seedId);
     if (event.key === 'r' || event.key === 'R') actions.clickWell();
+    if (event.key === 's' || event.key === 'S') actions.sell();
   });
 }

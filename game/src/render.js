@@ -551,7 +551,7 @@ export function createRenderer(canvas) {
     const seedName = CROPS[state.seedId].name;
     const label = state.tool === 'plant' ? `Planting: ${seedName}. ${tool.hint}` : tool.hint;
     text(label, 16, VIEW_H - 12, { size: 14, color: '#ffe9b8' });
-    text('Keys 1–6 tools · B buy seed · Space end day', VIEW_W - 16, VIEW_H - 12,
+    text('Keys 1–6 tools · B buy seed · S sell basket · Space end day', VIEW_W - 16, VIEW_H - 12,
       { size: 13, color: '#d8c49a', align: 'right' });
   }
 
